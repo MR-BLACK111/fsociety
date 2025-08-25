@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>إعلان انضمام — fsociety</title>
+  <meta name="description" content="إعلان رسمي بانضمامي إلى منظمة fsociety — صفحة بأسلوب تِرمنال وغليتش." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%F0%9F%8E%AD%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #0a0b0d;
+      --panel: #0f1115;
+      --neon: #00ffcc;
+      --text: #d7e0ea;
+      --muted: #8a93a1;
+      --danger: #ff3b3b;
+      --scanline: rgba(255,255,255,0.04);
+      --accent: #22d3ee;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; background: radial-gradient(1200px 800px at 80% -10%, #122027 0%, var(--bg) 60%), var(--bg);
+      color: var(--text); font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans Arabic", "Cairo", sans-serif;
+      display: grid; place-items: center; overflow: hidden;
+    }
+    /* Scanlines & Noise */
+    .scanlines::before, .scanlines::after {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    }
+    .scanlines::before { background: repeating-linear-gradient( to bottom, transparent 0 2px, var(--scanline) 2px 3px ); mix-blend-mode: overlay; }
+    .scanlines::after { background-image: url('data:image/svg+xml;utf8,\
+      %3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22160%22 height=%22160%22%3E\
+      %3Cfilter id=%22n%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%222%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E\
+      %3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23n)%22 opacity=%220.03%22/%3E%3C/svg%3E'); mix-blend-mode: soft-light; }
+
+    .wrap { position: relative; z-index: 1; width: min(920px, 90vw); }
+
+    .terminal {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), transparent 12px), var(--panel);
+      border: 1px solid #1b2028; border-radius: 18px; box-shadow: 0 10px 40px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(255,255,255,0.02);
+      overflow: hidden; position: relative;
+    }
+    .term-top {
+      display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #1b2028; background: linear-gradient(180deg, #0d1014, #0b0d11);
+    }
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot.red { background: #ff5f56; }
+    .dot.yellow { background: #ffbd2e; }
+    .dot.green { background: #27c93f; }
+    .title { margin-inline-start: auto; letter-spacing: 0.08em; color: var(--muted); font-size: 13px; }
+
+    .content { padding: clamp(18px, 4vw, 36px); display: grid; gap: 22px; }
+
+    .badge {
+      align-self: start; width: max-content; border: 1px solid #1b2028; color: #a5f3fc; background: rgba(34, 211, 238, 0.06);
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase;
+    }
+
+    .hero {
+      display: grid; gap: 10px;
+    }
+    .glitch {
+      font-size: clamp(28px, 6vw, 54px); font-weight: 800; line-height: 1.1; letter-spacing: 0.02em; position: relative; text-transform: uppercase;
+      text-shadow: 0 0 12px rgba(0,255,204,0.3);
+    }
+    .glitch::before, .glitch::after {
+      content: attr(data-text); position: absolute; inset: 0; clip-path: inset(0 0 0 0);
+      animation: glitch 3s infinite ease-in-out alternate; opacity: 0.9;
+    }
+    .glitch::before { transform: translate(1px, 0); color: var(--neon); mix-blend-mode: screen; }
+    .glitch::after { transform: translate(-1px, 0); color: var(--danger); mix-blend-mode: screen; animation-delay: 1.2s; }
+    @keyframes glitch {
+      0% { clip-path: inset(0 0 90% 0); }
+      10% { clip-path: inset(10% 0 70% 0); }
+      20% { clip-path: inset(80% 0 0 0); }
+      30% { clip-path: inset(40% 0 40% 0); }
+      40% { clip-path: inset(0 0 80% 0); }
+      50% { clip-path: inset(30% 0 20% 0); }
+      60% { clip-path: inset(60% 0 30% 0); }
+      70% { clip-path: inset(10% 0 60% 0); }
+      80% { clip-path: inset(50% 0 10% 0); }
+      90% { clip-path: inset(0 0 40% 0); }
+      100% { clip-path: inset(0 0 0 0); }
+    }
+
+    .type {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Cairo", monospace;
+      font-size: clamp(16px, 2.5vw, 20px); background: #0b0f14; border: 1px solid #171b23; border-radius: 14px; padding: 18px; position: relative; min-height: 90px;
+    }
+    .caret { display: inline-block; width: 10px; height: 1.2em; background: var(--neon); vertical-align: -4px; margin-right: 2px; animation: blink 1s steps(2, jump-none) infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      border: 1px solid #1b2028; background: #0e1319; color: var(--text); padding: 10px 14px; border-radius: 12px; cursor: pointer; font-weight: 600; letter-spacing: 0.02em;
+      transition: transform .08s ease, box-shadow .08s ease, border-color .2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 22px rgba(0,0,0,0.35); border-color: #233041; }
+    .btn.primary { background: linear-gradient(180deg, #0e181b, #0a1216); border-color: #233041; }
+
+    .ascii {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Cairo", monospace; color: #9aa7b6;
+      background: #0b0f14; border: 1px solid #171b23; border-radius: 14px; padding: 16px; overflow: auto; max-height: 220px; white-space: pre; direction: ltr; text-align: left;
+    }
+    .foot { color: var(--muted); font-size: 13px; text-align: center; padding: 10px 0 0; }
+
+    /* Subtle vignette */
+    .vignette { position: fixed; inset: -20px; pointer-events: none; box-shadow: inset 0 0 180px rgba(0,0,0,0.7); z-index: 1; }
+  </style>
+</head>
+<body class="scanlines">
+  <div class="vignette"></div>
+  <main class="wrap">
+    <section class="terminal" aria-label="FSOCIETY Announcement Terminal">
+      <div class="term-top" role="toolbar" aria-label="Window controls">
+        <span class="dot red" aria-hidden="true"></span>
+        <span class="dot yellow" aria-hidden="true"></span>
+        <span class="dot green" aria-hidden="true"></span>
+        <span class="title">fsociety — secure session</span>
+      </div>
+      <div class="content">
+        <span class="badge">transmission • secure • AES-256</span>
+
+        <div class="hero">
+          <h1 class="glitch" data-text="Official Announcement">Official Announcement</h1>
+          <p style="margin:0;color:#9ad8cf">بيان مختوم رقم <strong>#FS-0117</strong></p>
+        </div>
+
+        <!-- Editable announcement text -->
+        <div id="typeArea" class="type" aria-live="polite"></div>
+
+        <div class="actions">
+          <button class="btn primary" id="copyBtn">انسخ التصريح</button>
+          <button class="btn" id="downloadBtn">حمّل الصفحة كملف HTML</button>
+          <button class="btn" id="toggleLangBtn">بدّل اللغة EN/AR</button>
+        </div>
+
+        <div class="ascii" aria-hidden="true">
+ ________  ________   ________   ________   ________  ___  ___  ___  ________  ________  _________   
+|\   __  \|\   ___  \|\   ____\ |\   __  \ |\   __  \|\  \|\  \|\  \|\   __  \|\   __  \|\___   ___\ 
+\ \  \|\  \ \  \\ \  \ \  \___|_\ \  \|\  \\ \  \|\  \ \  \\\  \ \  \ \  \|\  \ \  \|\  \|___ \  \_| 
+ \ \   _  _\ \  \\ \  \ \_____  \\ \   __  \\ \  \\\  \ \  \\\  \ \  \ \   __  \\ \   _  _\   \ \  \  
+  \ \  \\  \\ \  \\ \  \|____|\  \\ \  \ \  \\ \  \\\  \ \  \\\  \ \  \ \  \ \  \\ \  \\  \|   \ \  \ 
+   \ \__\\ _\\ \__\\ \__\____\_\  \\ \__\ \__\\ \_______\\ \_______\\ \__\\ \__\ \__\\ _\    \ \__\
+    \|__|\|__|\|__| \|__|\_________\\|__|\|__| \|_______| \|_______| \|__| \|__|\|__|\|__|    \|__|
+                       \|_________|                                                                       
+        </div>
+
+        <p class="foot">© <span id="year"></span> — بيان تم توليده تلقائيا لغرض الإعلانات فقط</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // === CONFIG ===
+    const ORG_NAME = 'fsociety'; // ← غيّر اسم المنظمة هنا لو حابب
+
+    const msgAR = `اعلن رسميا انضمامي لمنظمة ${ORG_NAME}\n\n\
+تم قبول الهوية والتحقق من جميع البصمات الرقمية\n\
+سيتم اصدار قناع الوصول ومستوى الصلاحيات قريبا\n\
+التوقيع fsociety00.dat`;
+
+    const msgEN = `I hereby announce my official induction into ${ORG_NAME}\n\n\
+Identity validated and digital fingerprints confirmed\n\
+Access mask and privilege level will be issued soon\n\
+Signed fsociety00.dat`;
+
+    const speed = 22; // سرعة الكتابة بالمللي ثانية لكل حرف
+
+    // === Typewriter ===
+    const area = document.getElementById('typeArea');
+    const caret = document.createElement('span');
+    caret.className = 'caret';
+
+    let currentLang = 'AR';
+    let text = msgAR;
+
+    function typeText(str) {
+      area.textContent = ''; // reset
+      let i = 0;
+      const timer = setInterval(() => {
+        area.textContent += str[i] || '';
+        i++;
+        if (i > str.length) {
+          clearInterval(timer);
+          area.appendChild(caret);
+        }
+      }, speed);
+    }
+
+    // initial render
+    typeText(text);
+
+    // Actions
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      const plain = area.textContent.replace(/\u2588/g, '').trim();
+      try {
+        await navigator.clipboard.writeText(plain);
+        toast('تم النسخ');
+      } catch (e) {
+        toast('لم يتم النسخ — انسخ يدويا');
+      }
+    });
+
+    document.getElementById('toggleLangBtn').addEventListener('click', () => {
+      currentLang = currentLang === 'AR' ? 'EN' : 'AR';
+      document.documentElement.dir = currentLang === 'AR' ? 'rtl' : 'ltr';
+      text = currentLang === 'AR' ? msgAR : msgEN;
+      typeText(text);
+    });
+
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'fsociety-announcement.html';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    // Simple toast
+    function toast(msg) {
+      const t = document.createElement('div');
+      t.textContent = msg;
+      t.style.cssText = `position:fixed;inset-inline:0;bottom:20px;margin:auto;width:max-content;\
+        background:#0f1720;border:1px solid #233041;color:#d7e0ea;padding:10px 14px;border-radius:10px;\
+        box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:999;opacity:0;transition:.2s;`;
+      document.body.appendChild(t);
+      requestAnimationFrame(() => { t.style.opacity = 1; t.style.transform = 'translateY(-6px)'; });
+      setTimeout(() => { t.style.opacity = 0; t.style.transform = 'translateY(0)'; setTimeout(() => t.remove(), 200); }, 1400);
+    }
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
